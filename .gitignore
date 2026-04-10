@@ -1,0 +1,34 @@
+# macOS
+.DS_Store
+
+# Python
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.ipynb_checkpoints/
+.venv/
+venv/
+
+# Environment and secrets
+.env
+.env.*
+*.pem
+*.key
+
+# Kaggle credentials
+kaggle.json
+
+# Competition data and artifacts
+data/
+models/
+submissions/
+artifacts/*
+!artifacts/metadata/
+!artifacts/metadata/**
+
+# Notebook and local outputs
+*.log
+*.tmp
+

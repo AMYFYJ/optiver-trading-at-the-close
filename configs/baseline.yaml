@@ -1,0 +1,35 @@
+competition:
+  slug: optiver-trading-at-the-close
+  train_file: train.csv
+  test_file: test.csv
+  sample_submission_file: sample_submission.csv
+
+runtime:
+  kaggle_only: true
+  preferred_accelerator: cpu
+  internet_enabled: false
+
+cv:
+  strategy: grouped_time_series
+  group_column: date_id
+  n_folds: 5
+  gap_days: 1
+
+model:
+  family: lightgbm
+  objective: regression_l1
+  metric: mae
+
+features:
+  base_order_book: true
+  imbalance_features: true
+  cross_sectional_ranks: true
+  stock_lags: true
+  rolling_windows: true
+
+inference:
+  iterative_api: true
+  cache_history: true
+  use_revealed_targets: true
+  postprocess_zero_sum: false
+
