@@ -1,0 +1,17 @@
+{
+  "id": "amyfang2024/optiver-infer-submit",
+  "title": "Optiver Infer Submit",
+  "code_file": "infer_submit.py",
+  "language": "python",
+  "kernel_type": "script",
+  "is_private": "true",
+  "enable_gpu": "false",
+  "enable_tpu": "false",
+  "enable_internet": "true",
+  "dataset_sources": [],
+  "competition_sources": [
+    "optiver-trading-at-the-close"
+  ],
+  "kernel_sources": [],
+  "model_sources": []
+}

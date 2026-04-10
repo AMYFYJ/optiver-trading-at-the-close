@@ -12,11 +12,13 @@ import pandas as pd
 
 from optiver_at_close.config import load_config
 from optiver_at_close.constants import BASE_COLUMNS, ROW_ID_COLUMN, TIME_ID_COLUMN
+from optiver_at_close.data import resolve_existing_path
 from optiver_at_close.features import build_feature_frame
 
 
 def load_bundle(path: str | Path) -> dict[str, Any]:
-    return joblib.load(path)
+    bundle_path = resolve_existing_path(path, search_root="/kaggle/input")
+    return joblib.load(bundle_path)
 
 
 def unpack_test_batch(batch: tuple[pd.DataFrame, ...]) -> tuple[pd.DataFrame, pd.DataFrame | None, pd.DataFrame | None]:

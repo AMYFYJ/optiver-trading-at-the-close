@@ -2,7 +2,6 @@
 
 from __future__ import annotations
 
-from io import BytesIO
 from pathlib import Path
 import zipfile
 
@@ -24,6 +23,30 @@ def read_competition_csv(path: str | Path, **kwargs) -> pd.DataFrame:
             with archive.open(first_name) as fh:
                 return pd.read_csv(fh, **kwargs)
     return pd.read_csv(csv_path, **kwargs)
+
+
+def resolve_existing_path(path: str | Path, *, search_root: str | Path | None = None) -> Path:
+    target = Path(path)
+    candidates = [target]
+    if target.suffix != ".zip":
+        candidates.append(target.with_name(f"{target.name}.zip"))
+
+    for candidate in candidates:
+        if candidate.exists():
+            return candidate
+
+    if search_root is None:
+        raise FileNotFoundError(f"Unable to find {target}")
+
+    root = Path(search_root)
+    patterns = [target.name]
+    if target.suffix != ".zip":
+        patterns.append(f"{target.name}.zip")
+    for pattern in patterns:
+        matches = sorted(root.glob(f"**/{pattern}"))
+        if matches:
+            return matches[0]
+    raise FileNotFoundError(f"Unable to find {target} under {root}")
 
 
 def downcast_frame(frame: pd.DataFrame) -> pd.DataFrame:

@@ -14,7 +14,7 @@ from sklearn.metrics import mean_absolute_error
 from optiver_at_close.config import load_config
 from optiver_at_close.constants import DATE_ID_COLUMN, TARGET_COLUMN
 from optiver_at_close.cv import make_date_folds
-from optiver_at_close.data import downcast_frame, read_competition_csv
+from optiver_at_close.data import downcast_frame, read_competition_csv, resolve_existing_path
 from optiver_at_close.features import (
     build_feature_frame,
     compute_stock_target_stats,
@@ -53,7 +53,10 @@ def run_training(
     output_root = Path(output_root)
     output_root.mkdir(parents=True, exist_ok=True)
 
-    train_path = input_root / config["competition"]["train_file"]
+    train_path = resolve_existing_path(
+        input_root / config["competition"]["train_file"],
+        search_root="/kaggle/input",
+    )
     train = _prepare_training_frame(train_path, config)
     unique_dates = sorted(train[DATE_ID_COLUMN].unique().tolist())
     folds = make_date_folds(
