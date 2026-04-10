@@ -42,4 +42,3 @@ This machine does not currently have `gh` installed, so the GitHub repository ne
 git remote add origin <your-repo-url>
 git push -u origin main
 ```
-
