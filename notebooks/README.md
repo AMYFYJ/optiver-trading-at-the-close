@@ -1,11 +1,10 @@
 # Notebooks
 
-This directory stores exported Kaggle notebooks or paired `.py` scripts.
+This directory stores Kaggle notebook entry scripts.
 
-Planned notebooks:
+Current entrypoints:
 
-- `01_train_baseline`
-- `02_infer_submit`
+- `01_train_baseline.py`: trains the baseline LightGBM stack on Kaggle compute and writes artifacts.
+- `02_infer_submit.py`: loads a published artifact bundle and runs iterative submission-time inference.
 
 Keep notebook outputs stripped before committing when possible.
-
