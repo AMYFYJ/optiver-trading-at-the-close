@@ -31,6 +31,7 @@ def _load_lightgbm():
 def _prepare_training_frame(train_path: Path, config: dict[str, Any]) -> pd.DataFrame:
     train = read_competition_csv(train_path)
     train = downcast_frame(train)
+    train = train.loc[train[TARGET_COLUMN].notna()].copy()
 
     max_train_days = config["features"].get("max_train_days")
     if max_train_days:
