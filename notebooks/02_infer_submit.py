@@ -46,7 +46,7 @@ def make_env():
 BUNDLE_PATH = Path(os.environ.get("OPTIVER_BUNDLE_PATH", "/kaggle/input/optiver-artifacts/baseline_bundle.joblib"))
 CONFIG_PATH = Path(os.environ.get("OPTIVER_CONFIG", str(REPO_DIR / "configs" / "baseline.yaml")))
 INPUT_ROOT = Path(os.environ.get("OPTIVER_INPUT_ROOT", "/kaggle/input/competitions/optiver-trading-at-the-close"))
-OUTPUT_PATH = Path(os.environ.get("OPTIVER_OUTPUT_PATH", "submission.csv"))
+OUTPUT_PATH = Path(os.environ.get("OPTIVER_OUTPUT_PATH", "/kaggle/working/output/submission.csv"))
 
 
 if __name__ == "__main__":
