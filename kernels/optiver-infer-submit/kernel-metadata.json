@@ -8,7 +8,9 @@
   "enable_gpu": "false",
   "enable_tpu": "false",
   "enable_internet": "true",
-  "dataset_sources": [],
+  "dataset_sources": [
+    "amyfang2024/optiver-artifacts"
+  ],
   "competition_sources": [
     "optiver-trading-at-the-close"
   ],

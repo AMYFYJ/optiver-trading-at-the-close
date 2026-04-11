@@ -12,7 +12,7 @@ import pandas as pd
 
 from optiver_at_close.config import load_config
 from optiver_at_close.constants import BASE_COLUMNS, ROW_ID_COLUMN, TIME_ID_COLUMN
-from optiver_at_close.data import resolve_existing_path
+from optiver_at_close.data import read_competition_csv, resolve_existing_path
 from optiver_at_close.features import build_feature_frame
 
 
@@ -150,3 +150,55 @@ def run_iter_test(
         if sample_prediction is not None:
             predictions = predictions[sample_prediction.columns.tolist()]
         env.predict(predictions)
+
+
+def run_batch_inference(
+    *,
+    bundle_path: str | Path,
+    input_root: str | Path,
+    output_path: str | Path,
+    config_path: str | Path | None = None,
+) -> Path:
+    bundle = load_bundle(bundle_path)
+    if config_path is not None:
+        bundle["config"] = load_config(config_path)
+    predictor = OnlinePredictor(bundle)
+
+    input_root = Path(input_root)
+    search_roots = ["/kaggle/input", input_root]
+
+    def resolve_any(candidates: list[Path]) -> Path:
+        for candidate in candidates:
+            for search_root in search_roots:
+                try:
+                    return resolve_existing_path(candidate, search_root=search_root)
+                except FileNotFoundError:
+                    continue
+        raise FileNotFoundError(f"Unable to resolve any of: {candidates}")
+
+    test_path = resolve_any(
+        [
+            input_root / "example_test_files" / "test.csv",
+            input_root / "test.csv",
+        ]
+    )
+    sample_path = resolve_any(
+        [
+            input_root / "example_test_files" / "sample_submission.csv",
+            input_root / "sample_submission.csv",
+        ]
+    )
+
+    test_frame = read_competition_csv(test_path)
+    sample_submission = read_competition_csv(sample_path)
+
+    predictions = []
+    for _, batch in test_frame.groupby(TIME_ID_COLUMN, sort=True):
+        predictions.append(predictor.predict(batch.reset_index(drop=True)))
+
+    output = pd.concat(predictions, ignore_index=True)
+    output = output[sample_submission.columns.tolist()]
+
+    output_path = Path(output_path)
+    output.to_csv(output_path, index=False)
+    return output_path

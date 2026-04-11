@@ -27,8 +27,10 @@ submissions/
 artifacts/*
 !artifacts/metadata/
 !artifacts/metadata/**
+datasets/optiver-artifacts/*.joblib
+datasets/optiver-artifacts/*.parquet
+datasets/optiver-artifacts/training_summary.json
 
 # Notebook and local outputs
 *.log
 *.tmp
-

@@ -31,7 +31,7 @@ def ensure_repo_source() -> None:
 
 ensure_repo_source()
 
-from optiver_at_close.inference import run_iter_test
+from optiver_at_close.inference import run_batch_inference, run_iter_test
 
 
 def make_env():
@@ -39,19 +39,29 @@ def make_env():
         import optiver2023
 
         return optiver2023.make_env()
-    except ImportError:
-        from public_timeseries_testing_util import make_env as local_make_env
-
-        return local_make_env()
+    except Exception:
+        return None
 
 
 BUNDLE_PATH = Path(os.environ.get("OPTIVER_BUNDLE_PATH", "/kaggle/input/optiver-artifacts/baseline_bundle.joblib"))
 CONFIG_PATH = Path(os.environ.get("OPTIVER_CONFIG", str(REPO_DIR / "configs" / "baseline.yaml")))
+INPUT_ROOT = Path(os.environ.get("OPTIVER_INPUT_ROOT", "/kaggle/input/competitions/optiver-trading-at-the-close"))
+OUTPUT_PATH = Path(os.environ.get("OPTIVER_OUTPUT_PATH", "/kaggle/working/submission.csv"))
 
 
 if __name__ == "__main__":
-    run_iter_test(
-        env=make_env(),
-        bundle_path=BUNDLE_PATH,
-        config_path=CONFIG_PATH,
-    )
+    env = make_env()
+    if env is not None:
+        run_iter_test(
+            env=env,
+            bundle_path=BUNDLE_PATH,
+            config_path=CONFIG_PATH,
+        )
+    else:
+        output_path = run_batch_inference(
+            bundle_path=BUNDLE_PATH,
+            input_root=INPUT_ROOT,
+            output_path=OUTPUT_PATH,
+            config_path=CONFIG_PATH,
+        )
+        print(f"Wrote fallback batch submission to {output_path}")
