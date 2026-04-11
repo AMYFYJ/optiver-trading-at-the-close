@@ -200,5 +200,7 @@ def run_batch_inference(
     output = output[sample_submission.columns.tolist()]
 
     output_path = Path(output_path)
+    if str(output_path.parent) not in ("", "."):
+        output_path.parent.mkdir(parents=True, exist_ok=True)
     output.to_csv(output_path, index=False)
     return output_path
